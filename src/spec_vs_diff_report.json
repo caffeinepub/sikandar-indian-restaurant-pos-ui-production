@@ -1,0 +1,158 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T01:40:21.942Z",
+  "summary": "Diff adds a substantial new React POS shell with multiple routed screens, a credit modal, React Query hooks, and a new Motoko backend actor with many POS-related types. However, several key requirements appear unimplemented or only stubbed: true username/password auth, stable/persistent storage across upgrades, complete POS workflows (split payments, hold/cancel/audit trail, receipt data), credit ledger history + partial payments, expenses categories, petty-cash mismatch close, inventory CRUD breadth, and backend-driven reporting/charts + P&L expense calculations.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Custom on-canister username/password authentication with role support; frontend login must authenticate against backend and redirect by role; no Internet Identity requirement for login.",
+      "reason": "Frontend login explicitly simulates authentication and assigns role from username text, and backend code shown contains no username/password registration/auth APIs. Additionally, the app still includes/use Internet Identity hooks/actor creation flow.",
+      "evidence": [
+        "frontend/src/screens/LoginScreen.tsx",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Complete Motoko backend data models and persistent storage for all POS entities with stable persistence across upgrades, plus CRUD/query methods needed by all screens.",
+      "reason": "While many types are defined, the diff does not show stable variables/persistence patterns for upgrades, nor does it show the full set of CRUD/query methods. The backend file is truncated and only shows in-memory Maps (e.g., userProfiles) with no demonstrated upgrade-safe persistence.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Main POS Sales workflow end-to-end: correct totals including discount/tax/net, order types, auto bill numbering, payment modes including Split represented as multiple payments summing to net total.",
+      "reason": "POS screen shows subtotal + a fixed tax calculation, but the diff does not show discounts, auto-increment bill numbering persisted in backend, or any split-payment representation as multiple payment entries.",
+      "evidence": [
+        "frontend/src/screens/POSSalesScreen.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Credit workflow must create/update customer credit ledger and treat credit separately from cash in dashboard/reports; credit modal only for CREDIT and requires name+mobile.",
+      "reason": "Modal requires name/mobile and labels DUE, but the end-to-end linkage of confirming credit to a persisted due entry tied to the created order is not evidenced. Dashboard computes cash balance from cash entries but does not show reports integration; backend methods for tying credit to orders are not shown in diff.",
+      "evidence": [
+        "frontend/src/components/CreditCustomerModal.tsx",
+        "frontend/src/screens/POSSalesScreen.tsx",
+        "frontend/src/screens/DashboardScreen.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Credit Ledger end-to-end: ledger aggregates, customer detail transaction history, and Receive Payment flow supports partial payments and updates balances immediately.",
+      "reason": "Customer detail screen shows a placeholder for transaction history (“Transaction history will be displayed here”), indicating history is not implemented. Receive payment screen implementation is not evidenced in provided excerpts, and backend APIs for partial payments/balance updates are not shown.",
+      "evidence": [
+        "frontend/src/screens/CreditCustomerDetailScreen.tsx",
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Expenses workflow with fields: Expense Type, Category, Amount, Payment Mode, Notes; included in daily summaries and P&L.",
+      "reason": "Expense entry screen shows expense type, amount, payment mode, notes, but does not show a Category field. Profit & Loss screen hardcodes expenses to 0 and does not query expenses.",
+      "evidence": [
+        "frontend/src/screens/ExpenseEntryScreen.tsx",
+        "frontend/src/screens/ProfitLossScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Petty cash with opening/in/out/close, running balance, Daily Close recording close events and mismatch warning expected vs declared cash.",
+      "reason": "Petty cash screen has inflow/outflow selection and a Daily Close action, but no evidence of capturing declared cash, computing expected vs declared mismatch, or showing a mismatch warning.",
+      "evidence": [
+        "frontend/src/screens/PettyCashScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Owner/Manager dashboard with backend reporting and charts: sales by payment mode, food vs beverage, daily sales trend; metrics include Expenses Today.",
+      "reason": "Dashboard computes metrics client-side from orders and cash entries and does not show charts/visualizations or daily trend series. It also imports useExpenses but the excerpt does not show expenses-today metric being computed/displayed.",
+      "evidence": [
+        "frontend/src/screens/DashboardScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Profit & Loss owner-only with backend calculations: Revenue, Expenses, Net Profit; outstanding credit informational only.",
+      "reason": "Route guard for owner appears present, and outstanding credit is informational, but expenses are hardcoded to 0 and calculations are derived from orders in the frontend rather than backend reporting endpoints.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/screens/ProfitLossScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Operational actions: HOLD BILL (persist/resume), CANCEL (void with audit trail), PRINT BILL with real receipt layout populated from order data.",
+      "reason": "Print screen exists but explicitly says receipt details will be loaded and totals are shown as ₹0, indicating it is not wired to order data. No evidence is shown for hold/resume workflow or cancel/void audit trail persistence.",
+      "evidence": [
+        "frontend/src/screens/PrintReceiptScreen.tsx",
+        "frontend/src/screens/POSSalesScreen.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity-based identity/agent flow retained for actor creation and initialization.",
+      "reason": "BuildRequest explicitly requires custom username/password auth and states no Internet Identity requirement for login; diff shows continued use of Internet Identity provider and hook usage in actor creation.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Secret-token-based access-control initialization and admin token URL parameter.",
+      "reason": "BuildRequest did not request a secret admin token initialization mechanism or URL-based secret parameter for access control setup.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Role assignment derived from username substring matching (\"owner\"/\"manager\") without backend credential verification.",
+      "reason": "Not requested and conflicts with requirement for backend-authenticated username/mobile + password verification.",
+      "evidence": [
+        "frontend/src/screens/LoginScreen.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/auth/AuthProvider.tsx",
+    "frontend/src/components/CreditCustomerModal.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/screens/CreditCustomerDetailScreen.tsx",
+    "frontend/src/screens/CreditLedgerScreen.tsx",
+    "frontend/src/screens/DashboardScreen.tsx",
+    "frontend/src/screens/ExpenseEntryScreen.tsx",
+    "frontend/src/screens/InventoryScreen.tsx",
+    "frontend/src/screens/LoginScreen.tsx",
+    "frontend/src/screens/POSSalesScreen.tsx",
+    "frontend/src/screens/PettyCashScreen.tsx",
+    "frontend/src/screens/PrintReceiptScreen.tsx",
+    "frontend/src/screens/ProfitLossScreen.tsx",
+    "frontend/src/screens/ReceiveCreditPaymentScreen.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

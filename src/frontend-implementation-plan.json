@@ -1,0 +1,464 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Sikandar Restaurant POS — Touch-first React POS UI with role-based flows and React Query data binding",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build all 10 POS screens as navigable React routes with touch-first layout and role-based landing after login.",
+      "acceptanceCriteria": [
+        "All 10 screens from the spec are implemented as real React components (not static mockups) and are reachable via navigation/routes.",
+        "Navigation supports role-based entry points: Cashier lands on POS; Owner/Manager lands on Dashboard after login.",
+        "Primary POS actions (add item, adjust qty, select payment, confirm credit, hold/cancel/print) are usable with large touch targets and no non-essential animations.",
+        "UI supports both Light and Dark mode with consistent spacing/typography and business-grade styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root application component that provides the app shell (header/nav), route layout, and integrates screen routing for all required screens. Use shadcn-ui components (e.g., layout primitives, buttons, dialogs) to ensure consistent touch-first UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/routes/posRoutes.tsx",
+          "operation": "create",
+          "description": "Define and export route configuration for Login, POS, Credit Ledger (list + customer detail), Receive Credit Payment, Expenses, Petty Cash, Inventory, Dashboard, and Profit & Loss, plus Print Receipt route. Ensure all screens are reachable within 2 clicks from the primary navigation where appropriate."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a touch-first app shell with large navigation targets, quick links (POS, Ledger, Dashboard), and responsive tablet-friendly spacing. Use shadcn-ui components for navigation and surface styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/LoginScreen.tsx",
+          "operation": "create",
+          "description": "Implement Login screen UI and flow entry point (username/mobile + password). Provide clear error messaging and fast submission behavior with large inputs/buttons. Use shadcn-ui form controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/POSSalesScreen.tsx",
+          "operation": "create",
+          "description": "Implement Main POS Sales screen: category tabs (Food/Beverages), sub-tabs, instant search, item grid, cart/bill summary, order type selector, payment buttons, and actions (hold/cancel/print). Use shadcn-ui components for tabs, cards, dialog, and buttons; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/DashboardScreen.tsx",
+          "operation": "create",
+          "description": "Implement Owner/Manager Dashboard screen with KPI cards and charts placeholders wired to data hooks (today sales, cash balance, credit outstanding, expenses). Use shadcn-ui card/table components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/CreditLedgerScreen.tsx",
+          "operation": "create",
+          "description": "Implement Credit Ledger table screen showing customer aggregates (total credit, paid, outstanding) with navigation to customer detail. Use shadcn-ui table components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/CreditCustomerDetailScreen.tsx",
+          "operation": "create",
+          "description": "Implement customer credit detail view with chronological transaction history and a prominent Receive Payment action. Use shadcn-ui components for tables, badges, and buttons; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/ReceiveCreditPaymentScreen.tsx",
+          "operation": "create",
+          "description": "Implement Receive Credit Payment screen with partial payment support and immediate balance refresh after mutation. Use shadcn-ui form components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/ExpenseEntryScreen.tsx",
+          "operation": "create",
+          "description": "Implement Expense Entry screen (type, category, amount, payment mode, notes) with cashier-friendly validation and fast submit. Use shadcn-ui inputs/select; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/PettyCashScreen.tsx",
+          "operation": "create",
+          "description": "Implement Petty Cash screen (opening, in/out, running balance, daily close + mismatch warning). Use shadcn-ui cards/tables/dialogs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/InventoryScreen.tsx",
+          "operation": "create",
+          "description": "Implement Inventory screen listing stock, reorder levels, low-stock indicators, and manual adjustment action. Use shadcn-ui tables and dialogs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/screens/ProfitLossScreen.tsx",
+          "operation": "create",
+          "description": "Implement Profit & Loss screen UI for owner-only access, showing revenue/expenses/net profit and outstanding credit informational section. Use shadcn-ui components for consistent reporting layout; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create and apply a consistent restaurant-grade theme with light/dark mode and accounting status colors (due=red, cash=green) without flashy animations.",
+      "acceptanceCriteria": [
+        "A consistent design system is applied across all screens (cards, tables, buttons, inputs, headings).",
+        "Credit/Due amounts and actions are visually distinct (red) and Cash received indicators are green across POS, ledger, and dashboards.",
+        "Both light and dark themes are available and readable on tablet-sized viewports."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling entry with Tailwind base/components/utilities and CSS variables for a neutral professional palette, readable typography, consistent spacing, and light/dark tokens. Add semantic tokens/utilities for status colors (Due/Credit=red, Cash received=green) and ensure animations are minimal."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend theme tokens to support POS-friendly sizing (touch targets), and ensure chart/status colors align with the theme variables (including red for Due and green for Cash received)."
+        },
+        {
+          "path": "frontend/src/components/ui/posTokens.ts",
+          "operation": "create",
+          "description": "Add a small set of shared constants/helpers for consistent POS sizing (touch target classes), semantic status classnames, and typography scale references used across screens. Use shadcn-ui composition patterns where needed; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement frontend login session flow for custom username/password auth with role-based redirects and protected route guarding.",
+      "acceptanceCriteria": [
+        "Backend exposes auth APIs to register/seed users, authenticate with username/mobile + password, and return the user role.",
+        "Frontend Login screen authenticates against the backend and stores an authenticated session in-app (no Internet Identity requirement for login).",
+        "On successful login, Cashier is redirected to the POS Sales screen; Owner/Manager is redirected to Dashboard.",
+        "Unauthorized users cannot access protected screens (routing guard)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Update frontend type definitions to include the required backend auth capabilities for custom username/mobile + password login (and role return) so the frontend can call them in a type-safe way."
+        },
+        {
+          "path": "frontend/src/auth/AuthProvider.tsx",
+          "operation": "create",
+          "description": "Create an in-app authentication/session provider that stores session state (e.g., token/role/user display name) and exposes login/logout utilities. Ensure logout clears React Query cache for speed and correctness."
+        },
+        {
+          "path": "frontend/src/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Create a route guard component that blocks access to protected screens when not authenticated and redirects to Login. Also support role checks (Cashier/Manager/Owner) for owner-only routes."
+        },
+        {
+          "path": "frontend/src/auth/roleRedirect.ts",
+          "operation": "create",
+          "description": "Add a small helper for post-login role-based redirects (Cashier→POS, Manager/Owner→Dashboard) used by the Login screen and initial app load."
+        },
+        {
+          "path": "frontend/src/screens/LoginScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the Login screen to call the backend auth capability via the actor, persist the session in AuthProvider, and redirect based on the returned role. Show concise, cashier-friendly error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the routed app with AuthProvider and apply RequireAuth guards to all protected routes, including owner-only access for Profit & Loss."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement the POS Sales workflow UI: menu browsing, instant search, cart/quantity adjustments, totals, order type, bill numbering display, and payment selection with React Query wiring.",
+      "acceptanceCriteria": [
+        "Menu and items are loaded from backend and can be searched instantly on the client.",
+        "Adding/removing items and changing quantities updates totals correctly (subtotal, discount, tax, net total).",
+        "Each finalized sale creates a persisted order with an auto-incrementing bill number and selected order type.",
+        "Payment mode is stored per order; Split payments are represented as multiple payment entries summing to the net total."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/pos/useMenuItems.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch menu items and expose derived client-side filters for instant search, category tabs (Food/Beverages), and subcategory groupings."
+        },
+        {
+          "path": "frontend/src/features/pos/useCreateOrder.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to persist an order and invalidate relevant queries (orders, reports, dashboard metrics) on success."
+        },
+        {
+          "path": "frontend/src/features/pos/posMath.ts",
+          "operation": "create",
+          "description": "Add client-side calculation helpers for subtotal/discount/tax/net total to keep UI totals responsive while matching backend totals logic."
+        },
+        {
+          "path": "frontend/src/features/pos/posTypes.ts",
+          "operation": "create",
+          "description": "Define UI-only types for cart items, split payment breakdown inputs, and view model shapes used by the POS screen."
+        },
+        {
+          "path": "frontend/src/screens/POSSalesScreen.tsx",
+          "operation": "modify",
+          "description": "Wire POS screen to load menu via React Query, provide instant client-side search, manage cart state with fast interactions, compute totals, and create completed orders via mutation. Use shadcn-ui Tabs/Cards/Buttons/Inputs/Dialogs for touch-first UI; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement Credit (Due) workflow UI: selecting CREDIT opens required customer modal, confirms due transaction, and clearly labels due amounts as not-cash.",
+      "acceptanceCriteria": [
+        "Credit modal only appears when CREDIT payment mode is selected.",
+        "Confirming credit requires both customer name and mobile and persists a due entry tied to the bill/order.",
+        "Dashboard and reports treat credit sales separately from cash balance and clearly show credit as Outstanding/Due."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/credit/CreditCustomerModal.tsx",
+          "operation": "create",
+          "description": "Create a mandatory customer capture modal (name + mobile) shown only for CREDIT payments, with clear warning copy that the amount will be marked as DUE. Use shadcn-ui Dialog and form controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/credit/useAddCredit.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to persist credit ledger updates for a due transaction and invalidate ledger/dashboard queries."
+        },
+        {
+          "path": "frontend/src/screens/POSSalesScreen.tsx",
+          "operation": "modify",
+          "description": "Integrate CreditCustomerModal into the payment flow: require customer details for CREDIT, label the payment as DUE in UI, and ensure credit is not shown as cash received in the on-screen status."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement Credit Ledger list + customer detail + receive payment flow with immediate UI refresh via React Query invalidation.",
+      "acceptanceCriteria": [
+        "Credit Ledger list is populated from backend and shows correct aggregates per customer.",
+        "Customer detail view shows chronological history of credit bills and received payments.",
+        "Receiving a payment supports partial amounts, persists the payment with mode, and updates outstanding balances in ledger and dashboard without manual refresh (via React Query invalidation or equivalent)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/credit/useCreditLedger.ts",
+          "operation": "create",
+          "description": "Create React Query hooks to fetch ledger aggregates and customer credit summaries for the ledger list screen, with loading/error states optimized for fast navigation."
+        },
+        {
+          "path": "frontend/src/features/credit/useCustomerCreditDetail.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to assemble customer detail view models (customer info + relevant transactions history) from backend data sources."
+        },
+        {
+          "path": "frontend/src/features/credit/useReceiveCreditPayment.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for receiving credit payments (supports partial amounts) and invalidates ledger, customer detail, and dashboard/report queries on success."
+        },
+        {
+          "path": "frontend/src/screens/CreditLedgerScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the ledger table to React Query data and navigate to the customer detail screen on row tap/click. Ensure Due/Outstanding fields use the red status styling."
+        },
+        {
+          "path": "frontend/src/screens/CreditCustomerDetailScreen.tsx",
+          "operation": "modify",
+          "description": "Wire customer detail to show chronological history and link to Receive Payment flow. Ensure outstanding is prominently styled as DUE."
+        },
+        {
+          "path": "frontend/src/screens/ReceiveCreditPaymentScreen.tsx",
+          "operation": "modify",
+          "description": "Wire receive payment form to mutation, support partial entry, show green confirmation for received cash/upi/card, and ensure immediate refresh via query invalidation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement Expense Entry screen with persistence wiring and inclusion in dashboard/P&L totals via shared queries.",
+      "acceptanceCriteria": [
+        "Expense entries are created and stored in backend with required fields and timestamps.",
+        "Dashboard and P&L include expenses totals for the selected day/period.",
+        "Expense list/query endpoints allow computing “Expenses Today”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/expenses/useCreateExpense.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for creating expenses and invalidating dashboard/report queries."
+        },
+        {
+          "path": "frontend/src/features/expenses/useExpenses.ts",
+          "operation": "create",
+          "description": "Create React Query hooks/selectors for retrieving expenses needed for “Expenses Today” and P&L calculations in the UI layer."
+        },
+        {
+          "path": "frontend/src/screens/ExpenseEntryScreen.tsx",
+          "operation": "modify",
+          "description": "Wire the expense entry form to createExpense mutation, enforce required fields, and show concise cashier-friendly errors and success feedback. Use shadcn-ui form components; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement Petty Cash UI with opening/in/out/close actions, running balance, persistence wiring, and mismatch warning display.",
+      "acceptanceCriteria": [
+        "Petty cash ledger persists entries and can compute a running balance for the day.",
+        "Daily Close records the close and calculates mismatch (if any) based on expected balance.",
+        "Dashboard cash balance reflects petty cash logic and does not incorrectly include credit as cash."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/pettyCash/useCashEntries.ts",
+          "operation": "create",
+          "description": "Create React Query hooks to load cash entries and compute a UI running balance for the selected day."
+        },
+        {
+          "path": "frontend/src/features/pettyCash/useAddCashEntry.ts",
+          "operation": "create",
+          "description": "Create React Query mutations for adding cash entries (opening/in/out/closing) and invalidating cash/dashboard queries."
+        },
+        {
+          "path": "frontend/src/features/pettyCash/useDailyClose.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for triggering daily close behavior and refreshing petty cash and dashboard queries."
+        },
+        {
+          "path": "frontend/src/screens/PettyCashScreen.tsx",
+          "operation": "modify",
+          "description": "Wire Petty Cash screen to cash entry hooks and daily close mutation, show expected vs declared mismatch warning, and ensure credit is not treated as cash in UI summaries."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement Inventory list with low-stock indicators and manual stock adjustments wired via React Query.",
+      "acceptanceCriteria": [
+        "Inventory list is loaded from backend and shows low-stock indicators when stock <= reorder level.",
+        "Stock changes persist and are reflected immediately in the UI.",
+        "If inventory-to-sales deduction is implemented, it is consistent and does not allow negative stock without an explicit override rule."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/inventory/useInventory.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch inventory items and provide UI helpers for low-stock detection (stock <= reorder level)."
+        },
+        {
+          "path": "frontend/src/features/inventory/useUpdateStock.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for manual stock adjustments that invalidates inventory queries for immediate refresh."
+        },
+        {
+          "path": "frontend/src/screens/InventoryScreen.tsx",
+          "operation": "modify",
+          "description": "Wire inventory table to React Query data, show low-stock indicators, and provide a fast adjustment action (dialog) that calls updateStock mutation. Use shadcn-ui table/dialog components; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement Dashboard UI with metrics and charts driven by report queries, ensuring credit is separated from cash.",
+      "acceptanceCriteria": [
+        "Dashboard metrics match persisted backend data for the selected day (default: today).",
+        "Sales by payment mode excludes credit from cash and shows credit in its own category.",
+        "Food vs Beverage sales split is computed from order line items/menu categories.",
+        "Daily trend chart displays multi-day series from backend reporting endpoints."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/reports/useDashboardMetrics.ts",
+          "operation": "create",
+          "description": "Create React Query hooks/selectors to compute Today Sales, Cash Balance, Credit Outstanding, Expenses Today from backend sources, explicitly separating credit from cash."
+        },
+        {
+          "path": "frontend/src/features/reports/useDashboardCharts.ts",
+          "operation": "create",
+          "description": "Create React Query hooks/selectors to assemble chart series for sales by payment mode, food vs beverage split, and daily trend (multi-day). Keep computations efficient for POS speed."
+        },
+        {
+          "path": "frontend/src/screens/DashboardScreen.tsx",
+          "operation": "modify",
+          "description": "Wire dashboard cards and charts to report hooks, apply consistent status colors (credit/due=red, cash received=green), and show concise loading/error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement Owner-only Profit & Loss screen UI with period selection and correct handling of outstanding credit as informational only.",
+      "acceptanceCriteria": [
+        "Only Owner role can access the P&L route/screen; others are blocked/redirected.",
+        "P&L computes Revenue, Expenses, and Net Profit from persisted data for a defined period (at minimum: today; preferably selectable range).",
+        "Outstanding Credit is displayed separately and does not inflate cash/revenue totals incorrectly."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/reports/useProfitLoss.ts",
+          "operation": "create",
+          "description": "Create a React Query hook/selector to compute P&L view model (revenue, expenses, net profit) and include outstanding credit as a separate informational field."
+        },
+        {
+          "path": "frontend/src/screens/ProfitLossScreen.tsx",
+          "operation": "modify",
+          "description": "Wire P&L screen to report hook, add a simple period selector (at minimum: today), and clearly separate Outstanding Credit from revenue/profit."
+        },
+        {
+          "path": "frontend/src/auth/RequireAuth.tsx",
+          "operation": "modify",
+          "description": "Add explicit owner-only role gating for the Profit & Loss route with redirect/blocked UX for Manager/Cashier."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add POS operational actions: Hold Bill, Cancel (void), and Print Bill with a print-friendly receipt route.",
+      "acceptanceCriteria": [
+        "Hold Bill persists an order in a held state and allows resuming it later without data loss.",
+        "Cancel marks an order as canceled/voided and excludes it from sales totals while keeping an audit record.",
+        "Print Bill opens a print-friendly receipt layout with bill number, items, totals, and payment method and uses standard browser printing (no external integrations)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/orders/useOrders.ts",
+          "operation": "create",
+          "description": "Create React Query hooks to fetch orders (including held/cancelled/completed) needed for resuming held bills and for print rendering."
+        },
+        {
+          "path": "frontend/src/features/orders/useHoldOrder.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to hold/suspend an order and invalidate relevant order lists and dashboard/report queries."
+        },
+        {
+          "path": "frontend/src/features/orders/useCancelOrder.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to cancel/void an order and invalidate relevant queries so cancelled orders are excluded from totals."
+        },
+        {
+          "path": "frontend/src/screens/PrintReceiptScreen.tsx",
+          "operation": "create",
+          "description": "Create a print-friendly receipt screen that renders bill number, items, totals, and payment method, and triggers standard browser printing. Use shadcn-ui components only where they do not interfere with print layout; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/routes/posRoutes.tsx",
+          "operation": "modify",
+          "description": "Register the Print Receipt route so it is reachable from POS actions and can be opened for browser print."
+        },
+        {
+          "path": "frontend/src/screens/POSSalesScreen.tsx",
+          "operation": "modify",
+          "description": "Add Hold/Cancel/Print actions to the POS UI with fast interactions and safe confirmations. Ensure Hold supports later resume and Cancel is clearly marked and reversible only through explicit workflow (if supported by backend)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Standardize all backend interactions via React Query with fast-loading behavior, clear errors, and correct cache invalidation for POS consistency.",
+      "acceptanceCriteria": [
+        "All screens load real data from the backend and show clear loading/error states without blocking the main POS workflow unnecessarily.",
+        "Mutations (create sale, receive payment, add expense, adjust stock, daily close) invalidate/refetch the correct queries so UI stays consistent.",
+        "Network or backend errors are surfaced with concise, cashier-friendly messages and do not leave totals in an inconsistent state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/queryKeys.ts",
+          "operation": "create",
+          "description": "Define a centralized set of React Query keys for auth/session, menu, orders, ledger, expenses, petty cash, inventory, and reports to ensure consistent invalidation across the app."
+        },
+        {
+          "path": "frontend/src/api/errors.ts",
+          "operation": "create",
+          "description": "Add a small error normalization utility to convert backend/agent errors into concise cashier-friendly messages and to classify authorization vs network vs validation errors."
+        },
+        {
+          "path": "frontend/src/api/reactQueryDefaults.ts",
+          "operation": "create",
+          "description": "Configure recommended React Query defaults for POS speed (reasonable stale times where appropriate, limited retries for mutations, and lightweight refetch behavior) to reduce UI blocking."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate shared loading/error handling patterns at the route/screen level (skeletons, inline errors) and ensure navigation does not unnecessarily block POS operations."
+        }
+      ]
+    }
+  ]
+}

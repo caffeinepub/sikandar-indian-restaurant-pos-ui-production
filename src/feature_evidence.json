@@ -1,0 +1,269 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-full-multi-screen-pos-frontend-with-professional-touch-first-ui-and-fast-navigation-max-2-clicks-per-action-including-login-main-pos-sales-screen-credit-customer-modal-owner-manager-dashboard-credit-ledger-table-customer-detail-receive-credit-payment-expense-entry-petty-cash-inventory-profit-loss-owner-only",
+      "featureTitle": "Implement a full multi-screen POS frontend with professional, touch-first UI and fast navigation (max 2 clicks per action) including: Login, Main POS Sales Screen, Credit Customer Modal, Owner/Manager Dashboard, Credit Ledger (table + customer detail), Receive Credit Payment, Expense Entry, Petty Cash, Inventory, Profit & Loss (owner-only).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/screens/CreditCustomerDetailScreen.tsx",
+        "frontend/src/screens/CreditLedgerScreen.tsx",
+        "frontend/src/screens/DashboardScreen.tsx",
+        "frontend/src/screens/ExpenseEntryScreen.tsx",
+        "frontend/src/screens/InventoryScreen.tsx",
+        "frontend/src/screens/LoginScreen.tsx",
+        "frontend/src/screens/POSSalesScreen.tsx",
+        "frontend/src/screens/PettyCashScreen.tsx",
+        "frontend/src/screens/ProfitLossScreen.tsx",
+        "frontend/src/screens/ReceiveCreditPaymentScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-coherent-restaurant-grade-visual-theme-neutral-professional-palette-clear-typography-consistent-cards-tables-buttons-and-apply-it-consistently-across-the-app-including-clear-status-colors-red-for-credit-due-and-green-for-cash-received-without-flashy-animations",
+      "featureTitle": "Create a coherent, restaurant-grade visual theme (neutral professional palette, clear typography, consistent cards/tables/buttons) and apply it consistently across the app, including clear status colors: red for Credit/Due and green for cash received, without flashy animations.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-custom-on-canister-username-password-authentication-system-in-the-motoko-backend-with-role-support-cashier-manager-owner-and-frontend-login-flow-that-auto-detects-role-and-redirects-accordingly",
+      "featureTitle": "Implement a custom on-canister username/password authentication system in the Motoko backend with role support (Cashier, Manager, Owner) and frontend login flow that auto-detects role and redirects accordingly.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/auth/AuthProvider.tsx",
+        "frontend/src/screens/LoginScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-main-pos-sales-workflow-end-to-end-menu-browsing-with-instant-search-tabs-food-beverages-and-dynamic-sub-tabs-item-add-remove-quantity-adjustments-bill-summary-with-subtotal-discount-tax-net-total-order-type-dine-in-takeaway-delivery-auto-bill-numbering-and-payment-mode-selection-cash-upi-card-split-credit-due",
+      "featureTitle": "Implement the Main POS Sales workflow end-to-end: menu browsing with instant search, tabs (Food/Beverages) and dynamic sub-tabs, item add/remove, quantity +/- adjustments, bill summary with subtotal/discount/tax/net total, order type (Dine-in/Takeaway/Delivery), auto bill numbering, and payment mode selection (Cash/UPI/Card/Split/Credit Due).",
+      "files": [
+        "frontend/src/screens/POSSalesScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-credit-due-workflow-selecting-credit-opens-a-mandatory-customer-capture-modal-name-mobile-confirms-a-due-transaction-creates-updates-the-customer-credit-ledger-and-clearly-labels-the-amount-as-due-credit-is-not-counted-as-cash",
+      "featureTitle": "Implement Credit (Due) workflow: selecting CREDIT opens a mandatory customer capture modal (name + mobile), confirms a due transaction, creates/updates the customer credit ledger, and clearly labels the amount as DUE (credit is not counted as cash).",
+      "files": [
+        "frontend/src/screens/POSSalesScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-credit-ledger-screens-end-to-end-ledger-table-with-customer-totals-total-credit-paid-outstanding-customer-detail-screen-with-transaction-history-and-a-receive-payment-flow-that-supports-partial-payments-and-updates-balances-immediately",
+      "featureTitle": "Implement Credit Ledger screens end-to-end: ledger table with customer totals (Total Credit, Paid, Outstanding), customer detail screen with transaction history, and a Receive Payment flow that supports partial payments and updates balances immediately.",
+      "files": [
+        "frontend/src/screens/CreditCustomerDetailScreen.tsx",
+        "frontend/src/screens/CreditLedgerScreen.tsx",
+        "frontend/src/screens/ReceiveCreditPaymentScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-expenses-workflow-with-persistence-expense-entry-form-with-expense-type-fixed-variable-category-amount-payment-mode-notes-expenses-must-be-included-in-daily-summaries-and-p-l",
+      "featureTitle": "Implement Expenses workflow with persistence: expense entry form with Expense Type (Fixed/Variable), Category, Amount, Payment Mode, Notes; expenses must be included in daily summaries and P&L.",
+      "files": [
+        "frontend/src/screens/ExpenseEntryScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-petty-cash-management-with-persistence-opening-balance-cash-in-cash-out-running-balance-and-daily-close-action-that-records-close-events-and-shows-a-mismatch-warning-when-expected-vs-declared-cash-differs",
+      "featureTitle": "Implement Petty Cash management with persistence: opening balance, cash in, cash out, running balance, and Daily Close action that records close events and shows a mismatch warning when expected vs declared cash differs.",
+      "files": [
+        "frontend/src/screens/PettyCashScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-inventory-tracking-with-persistence-inventory-items-with-unit-current-stock-reorder-level-low-stock-indicator-update-stock-levels-via-backend-methods-suitable-for-pos-usage-at-minimum-manual-adjustments-and-optionally-decrement-on-sales-if-inventory-is-mapped-to-menu-items",
+      "featureTitle": "Implement Inventory tracking with persistence: inventory items with unit, current stock, reorder level, low-stock indicator; update stock levels via backend methods suitable for POS usage (at minimum manual adjustments, and optionally decrement on sales if inventory is mapped to menu items).",
+      "files": [
+        "frontend/src/screens/InventoryScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-owner-manager-dashboard-with-backend-reporting-today-sales-cash-balance-credit-outstanding-expenses-today-charts-visualizations-for-sales-by-payment-mode-food-vs-beverage-sales-and-daily-sales-trend",
+      "featureTitle": "Implement Owner/Manager Dashboard with backend reporting: Today Sales, Cash Balance, Credit Outstanding, Expenses Today; charts/visualizations for sales by payment mode, food vs beverage sales, and daily sales trend.",
+      "files": [
+        "frontend/src/screens/DashboardScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-profit-loss-owner-only-reporting-screen-with-backend-calculations-revenue-expenses-net-profit-display-outstanding-credit-as-informational-only-and-do-not-treat-it-as-cash-profit",
+      "featureTitle": "Implement Profit & Loss (Owner only) reporting screen with backend calculations: Revenue, Expenses, Net Profit; display Outstanding Credit as informational only and do not treat it as cash profit.",
+      "files": [
+        "frontend/src/screens/ProfitLossScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-pos-operational-actions-hold-bill-persist-a-suspended-order-cancel-void-an-order-with-audit-trail-and-print-bill-browser-print-friendly-receipt-view-ensure-these-actions-are-fast-and-safe-for-daily-use",
+      "featureTitle": "Implement POS operational actions: HOLD BILL (persist a suspended order), CANCEL (void an order with audit trail), and PRINT BILL (browser print-friendly receipt view). Ensure these actions are fast and safe for daily use.",
+      "files": [
+        "frontend/src/screens/POSSalesScreen.tsx",
+        "frontend/src/screens/PrintReceiptScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-wire-frontend-data-fetching-mutations-using-react-query-for-all-backend-interactions-auth-menu-orders-ledger-expenses-petty-cash-inventory-reports-with-proper-loading-error-and-optimistic-refresh-behaviors-suitable-for-pos-speed",
+      "featureTitle": "Wire frontend data fetching/mutations using React Query for all backend interactions (auth, menu, orders, ledger, expenses, petty cash, inventory, reports) with proper loading, error, and optimistic/refresh behaviors suitable for POS speed.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

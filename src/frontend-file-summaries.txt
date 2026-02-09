@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, route definitions for all POS screens, authentication guards, and theme/auth providers with proper React component naming conventions.",
+  "frontend/src/auth/AuthProvider.tsx": "Authentication context provider managing login/logout state, user profile storage in sessionStorage, and React Query cache clearing on logout.",
+  "frontend/src/hooks/useQueries.ts": "Centralized React Query hooks for all backend operations including menu items, orders, credit ledger, expenses, petty cash, inventory, and user profiles with proper query invalidation.",
+  "frontend/src/screens/LoginScreen.tsx": "Login screen with username/password form, role detection using POSRole enum values from backend, profile saving, and role-based redirect after authentication.",
+  "frontend/src/screens/POSSalesScreen.tsx": "Main POS sales screen with menu browsing, cart management, order type and payment mode selection using backend enum values (OrderType, PaymentMode), and credit customer modal integration.",
+  "frontend/src/screens/DashboardScreen.tsx": "Owner/Manager dashboard displaying today's sales metrics, cash balance, credit outstanding, expenses, sales by payment mode breakdown, and quick stats with proper separation of cash vs credit.",
+  "frontend/src/screens/CreditLedgerScreen.tsx": "Credit ledger table view showing all customers with total credit, paid amounts, and outstanding balances (marked as DUE in red), with navigation to customer detail screens.",
+  "frontend/src/screens/CreditCustomerDetailScreen.tsx": "Customer credit detail screen showing individual customer's credit summary (total/paid/outstanding), transaction history placeholder, and receive payment action button.",
+  "frontend/src/screens/ReceiveCreditPaymentScreen.tsx": "Receive credit payment form with payment mode selection using PaymentMode enum values from backend, supporting partial payments with validation.",
+  "frontend/src/screens/ExpenseEntryScreen.tsx": "Expense entry form with expense type and payment mode selection using backend enum values (ExpenseType, PaymentMode), wired to backend with proper mutation.",
+  "frontend/src/screens/PettyCashScreen.tsx": "Petty cash management screen with cash entry form using CashEntryType enum values from backend, running balance calculation, and daily close action.",
+  "frontend/src/screens/InventoryScreen.tsx": "Inventory management screen with table showing all items, current stock, reorder levels, low-stock indicators (red badge with warning icon), and stock update dialog.",
+  "frontend/src/screens/ProfitLossScreen.tsx": "Owner-only P&L screen displaying today's revenue, expenses, net profit calculation, and outstanding credit shown separately as informational (not included in profit).",
+  "frontend/src/screens/PrintReceiptScreen.tsx": "Print-friendly receipt screen with restaurant branding, bill details, items list, totals, and auto-trigger of browser print dialog on mount.",
+  "frontend/src/components/layout/AppShell.tsx": "Application shell with responsive header, role-based navigation menu (desktop horizontal, mobile sheet), user profile display, logout button, and footer with attribution.",
+  "frontend/src/components/CreditCustomerModal.tsx": "Credit customer capture modal (mandatory for credit payments) with customer name and mobile fields, prominent DUE amount display in red, and confirm/cancel actions using Tailwind v3 classes.",
+  "frontend/src/index.css": "Global styles with professional neutral color palette in OKLCH format, light/dark mode support, touch-friendly sizing, print media queries, and POS-optimized design tokens."
+}

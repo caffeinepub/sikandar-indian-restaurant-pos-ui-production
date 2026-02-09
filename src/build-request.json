@@ -1,0 +1,334 @@
+{
+  "kind": "build_request",
+  "title": "Sikandar Indian Restaurant POS (Production) — Full-stack Motoko backend + professional touch-first UI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a full multi-screen POS frontend with professional, touch-first UI and fast navigation (max 2 clicks per action) including: Login, Main POS Sales Screen, Credit Customer Modal, Owner/Manager Dashboard, Credit Ledger (table + customer detail), Receive Credit Payment, Expense Entry, Petty Cash, Inventory, Profit & Loss (owner-only).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Generate all screens as real UI components",
+          "Logical navigation",
+          "POS speed is priority over beauty",
+          "SCREEN 1: LOGIN ... SCREEN 10: PROFIT & LOSS (OWNER ONLY)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 10 screens from the spec are implemented as real React components (not static mockups) and are reachable via navigation/routes.",
+        "Navigation supports role-based entry points: Cashier lands on POS; Owner/Manager lands on Dashboard after login.",
+        "Primary POS actions (add item, adjust qty, select payment, confirm credit, hold/cancel/print) are usable with large touch targets and no non-essential animations.",
+        "UI supports both Light and Dark mode with consistent spacing/typography and business-grade styling."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a coherent, restaurant-grade visual theme (neutral professional palette, clear typography, consistent cards/tables/buttons) and apply it consistently across the app, including clear status colors: red for Credit/Due and green for cash received, without flashy animations.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Clean, modern, business-grade UI",
+          "Large buttons for touch screens",
+          "Light + Dark mode support",
+          "Neutral colors (restaurant professional theme)",
+          "Red highlight for Credit / Due",
+          "Green for Cash received",
+          "No flashy animations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent design system is applied across all screens (cards, tables, buttons, inputs, headings).",
+        "Credit/Due amounts and actions are visually distinct (red) and Cash received indicators are green across POS, ledger, and dashboards.",
+        "Both light and dark themes are available and readable on tablet-sized viewports."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a custom on-canister username/password authentication system in the Motoko backend with role support (Cashier, Manager, Owner) and frontend login flow that auto-detects role and redirects accordingly.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "i want a custom username password system simulated on-canister",
+          "Auto-detect role",
+          "Redirect based on role (Cashier → POS, Owner → Dashboard)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes auth APIs to register/seed users, authenticate with username/mobile + password, and return the user role.",
+        "Frontend Login screen authenticates against the backend and stores an authenticated session in-app (no Internet Identity requirement for login).",
+        "On successful login, Cashier is redirected to the POS Sales screen; Owner/Manager is redirected to Dashboard.",
+        "Unauthorized users cannot access protected screens (routing guard)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement complete Motoko backend data models and persistent storage for POS operations: menu items (food/beverages with categories/subcategories), orders/bills, line items, taxes/discounts, payments (Cash/UPI/Card/Split/Credit), customers and credit ledger, credit payments, expenses, petty cash entries (opening, in, out, close), inventory items/stock levels/reorder, and reporting aggregates.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-2"
+        ],
+        "quotes": [
+          "full working app with motoko backend,data modelss and navigation wiring",
+          "the POS workflow (sales, credit, expenses, inventory, P&L)",
+          "Build Motoko backend with persistent storage and complete data models"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required entities are represented in backend types with stable persistence appropriate for a single-canister Motoko actor.",
+        "Backend provides CRUD/query methods needed by the frontend screens (menu, orders, payments, customers/ledger, expenses, petty cash, inventory, reports).",
+        "Data persists across canister upgrades using stable variables or supported persistence patterns (no external DB)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement the Main POS Sales workflow end-to-end: menu browsing with instant search, tabs (Food/Beverages) and dynamic sub-tabs, item add/remove, quantity +/- adjustments, bill summary with subtotal/discount/tax/net total, order type (Dine-in/Takeaway/Delivery), auto bill numbering, and payment mode selection (Cash/UPI/Card/Split/Credit Due).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "SCREEN 2: MAIN POS SALES SCREEN (CORE)",
+          "Search bar (instant search)",
+          "Auto Bill No",
+          "Totals Section",
+          "Payment Buttons CASH UPI CARD SPLIT CREDIT (Due)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Menu and items are loaded from backend and can be searched instantly on the client.",
+        "Adding/removing items and changing quantities updates totals correctly (subtotal, discount, tax, net total).",
+        "Each finalized sale creates a persisted order with an auto-incrementing bill number and selected order type.",
+        "Payment mode is stored per order; Split payments are represented as multiple payment entries summing to the net total."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement Credit (Due) workflow: selecting CREDIT opens a mandatory customer capture modal (name + mobile), confirms a due transaction, creates/updates the customer credit ledger, and clearly labels the amount as DUE (credit is not counted as cash).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SCREEN 3: CREDIT CUSTOMER MODAL",
+          "Fields (Mandatory) Customer Name Mobile Number",
+          "“This amount will be marked as DUE”",
+          "⚠️ IMPORTANT Credit ≠ Cash",
+          "Credit shown clearly as “Due”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Credit modal only appears when CREDIT payment mode is selected.",
+        "Confirming credit requires both customer name and mobile and persists a due entry tied to the bill/order.",
+        "Dashboard and reports treat credit sales separately from cash balance and clearly show credit as Outstanding/Due."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement Credit Ledger screens end-to-end: ledger table with customer totals (Total Credit, Paid, Outstanding), customer detail screen with transaction history, and a Receive Payment flow that supports partial payments and updates balances immediately.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SCREEN 5: CREDIT LEDGER",
+          "Customer Detail Screen Transaction history Receive Payment button",
+          "SCREEN 6: RECEIVE CREDIT PAYMENT",
+          "Partial payment allowed",
+          "Auto update balances"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Credit Ledger list is populated from backend and shows correct aggregates per customer.",
+        "Customer detail view shows chronological history of credit bills and received payments.",
+        "Receiving a payment supports partial amounts, persists the payment with mode, and updates outstanding balances in ledger and dashboard without manual refresh (via React Query invalidation or equivalent)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement Expenses workflow with persistence: expense entry form with Expense Type (Fixed/Variable), Category, Amount, Payment Mode, Notes; expenses must be included in daily summaries and P&L.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SCREEN 7: EXPENSE ENTRY",
+          "Fields Expense Type (Fixed / Variable) Category Amount Payment Mode Notes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Expense entries are created and stored in backend with required fields and timestamps.",
+        "Dashboard and P&L include expenses totals for the selected day/period.",
+        "Expense list/query endpoints allow computing “Expenses Today”."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement Petty Cash management with persistence: opening balance, cash in, cash out, running balance, and Daily Close action that records close events and shows a mismatch warning when expected vs declared cash differs.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SCREEN 8: PETTY CASH",
+          "Opening balance Cash In Cash Out Running balance",
+          "Daily Close button",
+          "Mismatch warning if difference"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Petty cash ledger persists entries and can compute a running balance for the day.",
+        "Daily Close records the close and calculates mismatch (if any) based on expected balance.",
+        "Dashboard cash balance reflects petty cash logic and does not incorrectly include credit as cash."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement Inventory tracking with persistence: inventory items with unit, current stock, reorder level, low-stock indicator; update stock levels via backend methods suitable for POS usage (at minimum manual adjustments, and optionally decrement on sales if inventory is mapped to menu items).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SCREEN 9: INVENTORY",
+          "Item name Current stock Unit Reorder level Low stock indicator"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Inventory list is loaded from backend and shows low-stock indicators when stock <= reorder level.",
+        "Stock changes persist and are reflected immediately in the UI.",
+        "If inventory-to-sales deduction is implemented, it is consistent and does not allow negative stock without an explicit override rule."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement Owner/Manager Dashboard with backend reporting: Today Sales, Cash Balance, Credit Outstanding, Expenses Today; charts/visualizations for sales by payment mode, food vs beverage sales, and daily sales trend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SCREEN 4: DASHBOARD (OWNER / MANAGER)",
+          "Cards Today Sales Cash Balance Credit Outstanding Expenses Today",
+          "Charts Sales by payment mode Food vs Beverage sales Daily sales trend"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard metrics match persisted backend data for the selected day (default: today).",
+        "Sales by payment mode excludes credit from cash and shows credit in its own category.",
+        "Food vs Beverage sales split is computed from order line items/menu categories.",
+        "Daily trend chart displays multi-day series from backend reporting endpoints."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement Profit & Loss (Owner only) reporting screen with backend calculations: Revenue, Expenses, Net Profit; display Outstanding Credit as informational only and do not treat it as cash profit.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SCREEN 10: PROFIT & LOSS (OWNER ONLY)",
+          "Sections Revenue Expenses Net Profit",
+          "Outstanding Credit (informational only)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only Owner role can access the P&L route/screen; others are blocked/redirected.",
+        "P&L computes Revenue, Expenses, and Net Profit from persisted data for a defined period (at minimum: today; preferably selectable range).",
+        "Outstanding Credit is displayed separately and does not inflate cash/revenue totals incorrectly."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement POS operational actions: HOLD BILL (persist a suspended order), CANCEL (void an order with audit trail), and PRINT BILL (browser print-friendly receipt view). Ensure these actions are fast and safe for daily use.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Actions PRINT BILL HOLD BILL CANCEL"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hold Bill persists an order in a held state and allows resuming it later without data loss.",
+        "Cancel marks an order as canceled/voided and excludes it from sales totals while keeping an audit record.",
+        "Print Bill opens a print-friendly receipt layout with bill number, items, totals, and payment method and uses standard browser printing (no external integrations)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Wire frontend data fetching/mutations using React Query for all backend interactions (auth, menu, orders, ledger, expenses, petty cash, inventory, reports) with proper loading, error, and optimistic/refresh behaviors suitable for POS speed.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-2"
+        ],
+        "quotes": [
+          "Ready for real data binding",
+          "POS speed is priority",
+          "full working app ... navigation wiring"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens load real data from the backend and show clear loading/error states without blocking the main POS workflow unnecessarily.",
+        "Mutations (create sale, receive payment, add expense, adjust stock, daily close) invalidate/refetch the correct queries so UI stays consistent.",
+        "Network or backend errors are surfaced with concise, cashier-friendly messages and do not leave totals in an inconsistent state."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must be implemented as a single Motoko actor (no multi-canister/microservices architecture).",
+    "Do not modify any frontend files under immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose these components instead).",
+    "No third-party authentication providers (use only the custom on-canister username/password auth requested).",
+    "No external databases or cloud services; all persistence must be within the Motoko canister."
+  ],
+  "nonGoals": [
+    "Integrating real hardware receipt printers/cash drawers/barcode scanners (use browser print as the printing mechanism).",
+    "Real-time multi-terminal synchronization via WebSockets or push notifications.",
+    "External payment gateway integrations (UPI/Card are recorded as payment modes only).",
+    "Advanced RBAC beyond the three roles specified (Cashier/Manager/Owner), unless explicitly requested later."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build a production-ready restaurant POS on Internet Computer with Motoko backend and React frontend",
+      "Implement on-canister username/password auth with roles for POS users",
+      "Implement full POS workflows: sales, credit ledger, expenses, petty cash, inventory, dashboard, and P&L"
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Professional, restaurant-grade UI; touch-first; light/dark mode; no flashy animations; accounting correctness (credit ≠ cash)"
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,2 +1,3 @@
-# sikandar-indian-restaurant-pos-ui-production
-Exported from Caffeine project: Sikandar Indian Restaurant – POS UI (Production)
+## Sikandar Indian Restaurant – POS UI (Production)
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
